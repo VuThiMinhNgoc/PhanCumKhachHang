@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Danh sách cụm khách hàng{% endblock %}
+
+{% block content %}
+<h1>Danh sách cụm khách hàng</h1>
+<p>Dưới đây là phân loại các cụm khách hàng và chiến lược đề xuất:</p>
+
+<table class="cluster-table">
+    <thead>
+        <tr>
+            <th>Cụm</th>
+            <th>Đặc điểm hành vi</th>
+            <th>Chiến lược đề xuất</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cluster_id, info in clusters.items() %}
+        <tr>
+            <td>Cụm {{ cluster_id }}<br>{{ info.name }}</td>
+            <td>
+                {% for b in info.behavior %}
+                    - {{ b }}<br>
+                {% endfor %}
+            </td>
+            <td>
+                {% for s in info.strategy %}
+                    - {{ s }}<br>
+                {% endfor %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

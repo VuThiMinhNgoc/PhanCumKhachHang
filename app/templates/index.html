@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Phân cụm khách hàng{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="left">
+        <h2>Nhập hành vi khách hàng</h2>
+        <form method="POST">
+            <label for="visitNumber">Số lần truy cập (visitNumber)</label>
+            <input type="number" step="any" name="visitNumber" id="visitNumber" value="{{input_data['visitNumber']|default('')}}" required>
+
+            <label for="pageviews">Số trang xem (pageviews)</label>
+            <input type="number" step="any" name="pageviews" id="pageviews" value="{{input_data['pageviews']|default('')}}" required>
+
+            <label for="hits">Số thao tác (hits)</label>
+            <input type="number" step="any" name="hits" id="hits" value="{{input_data['hits']|default('')}}" required>
+
+            <label for="time_on_site">Thời gian trên site (time_on_site)</label>
+            <input type="number" step="any" name="time_on_site" id="time_on_site" value="{{input_data['time_on_site']|default('')}}" required>
+
+            <label for="bounces">Tỷ lệ thoát (bounces)</label>
+            <input type="number" step="any" name="bounces" id="bounces" value="{{input_data['bounces']|default('')}}" required>
+
+            <label for="transactions">Giao dịch (transactions)</label>
+            <input type="number" step="any" name="transactions" id="transactions" value="{{input_data['transactions']|default('')}}" required>
+
+            <label for="transactionRevenue">Doanh thu giao dịch (transactionRevenue)</label>
+            <input type="number" step="any" name="transactionRevenue" id="transactionRevenue" value="{{input_data['transactionRevenue']|default('')}}" required>
+
+            <label for="sessionQualityDim">Chất lượng phiên (sessionQualityDim)</label>
+            <input type="number" step="any" name="sessionQualityDim" id="sessionQualityDim" value="{{input_data['sessionQualityDim']|default('')}}" required>
+
+            <button type="submit">Phân cụm</button>
+        </form>
+    </div>
+
+    <div class="right">
+        <h2>Kết quả phân cụm</h2>
+        {% if cluster is not none %}
+            <div class="result">
+                <p class="cluster-title"><strong>Cụm {{ cluster }} - {{ cluster_info.name }}</strong></p>
+                <p class="mb-4">Đặc điểm hành vi:</p>
+                <div>
+                    {% for b in cluster_info.behavior %}
+                        <p class="mb-4">- {{ b }}</p>
+                    {% endfor %}
+                </div>
+                <p class="mb-4">Chiến lược đề xuất:</p>
+                <div>
+                    {% for s in cluster_info.strategy %}
+                        <p class="mb-4">- {{ s }}</p>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <p>Nhập thông tin khách hàng và nhấn "Phân cụm" để xem kết quả.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
